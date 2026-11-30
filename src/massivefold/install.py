@@ -95,7 +95,7 @@ def write_site_default(tool, params, host_is_jeanzay=False):
     os.makedirs(package_dir, exist_ok=True)
     write_json(package_path, params)
     return package_path
-  except PermissionError:
+  except (PermissionError, OSError):
     user_dir = os.path.join(os.path.expanduser("~"), ".config", "massivefold", "site_defaults")
     os.makedirs(user_dir, exist_ok=True)
     user_path = os.path.join(user_dir, param_name)
